@@ -2,5 +2,8 @@
 # frozen_string_literal: true
 
 require_relative '../lib/ls_command'
+require 'optparse'
 
-puts LsCommand.new(ARGV).run
+options = ARGV.getopts('a', 'r', 'l')
+
+puts LsCommand.new(options).run

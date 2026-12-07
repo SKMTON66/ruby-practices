@@ -24,20 +24,20 @@ class FileEntry
     '7' => 'rwx'
   }.freeze
 
-  attr_reader :name, :file_type, :permissions, :link_count, :user_name, :group_name, :file_size, :time_date, :blocks
+  attr_reader :name
 
-  def initialize(path)
-    @name = path
-    file_stat = File.stat(path)
-
-    file_mode = file_stat.mode.to_s(8).rjust(6, '0')
-    @file_type = FILE_TYPE_TABLE[file_mode[0, 2]]
-    @permissions = file_mode[-3, 3].chars.map { |n| PERMISSION_TABLE[n] }.join
-    @link_count = file_stat.nlink.to_s
-    @user_name = Etc.getpwuid(file_stat.uid).name
-    @group_name = Etc.getgrgid(file_stat.gid).name
-    @file_size = file_stat.size.to_s
-    @time_date = file_stat.mtime.strftime(' %_m %e %R ')
-    @blocks = file_stat.blocks
+  def initialize(name)
+    @name = name
+    @file_stat = File.stat(name)
   end
+
+  def file_mode = @file_stat.mode.to_s(8).rjust(6, '0')
+  def file_type = FILE_TYPE_TABLE[file_mode[0, 2]]
+  def permissions = file_mode[-3, 3].chars.map { |n| PERMISSION_TABLE[n] }.join
+  def link_count = @file_stat.nlink
+  def user_name = Etc.getpwuid(@file_stat.uid).name
+  def group_name = Etc.getgrgid(@file_stat.gid).name
+  def file_size = @file_stat.size
+  def time_date = @file_stat.mtime.strftime(' %_m %e %R ')
+  def blocks = @file_stat.blocks
 end
