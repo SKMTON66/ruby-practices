@@ -7,8 +7,7 @@ class LsCommand
 
   def initialize(options)
     @options = options
-    @files = collect_files
-    @file_entries = @files.map { |file| FileEntry.new(file) }
+    @file_entries = collect_files.map { |file| FileEntry.new(file) }
   end
 
   def run
@@ -31,9 +30,10 @@ class LsCommand
   end
 
   def create_rows
-    row_count = (@files.size / COLUMN_COUNT) + (@files.size % COLUMN_COUNT)
-    @files.each_slice(row_count).map do |sliced_files|
-      sliced_files << nil while sliced_files.size < row_count
+    file_names = @file_entries.map(&:name)
+    row_count = (file_names.length / COLUMN_COUNT) + (file_names.length % COLUMN_COUNT)
+    file_names.each_slice(row_count).map do |sliced_files|
+      sliced_files << nil while sliced_files.length < row_count
       sliced_files
     end
   end
@@ -43,7 +43,6 @@ class LsCommand
   end
 
   def format_long
-    total_line = "total #{@file_entries.sum(&:blocks)}"
     link_count_width = calc_max_width(:link_count) + 1
     user_name_width = calc_max_width(:user_name) + 1
     group_name_width = calc_max_width(:group_name) + 2
@@ -60,6 +59,6 @@ class LsCommand
         entry.name
       ].join
     end
-    [total_line, *lines]
+    ["total #{@file_entries.sum(&:blocks)}", *lines]
   end
 end
