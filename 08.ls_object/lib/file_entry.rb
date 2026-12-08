@@ -33,7 +33,7 @@ class FileEntry
 
   def file_mode = @file_stat.mode.to_s(8).rjust(6, '0')
   def file_type = FILE_TYPE_TABLE[file_mode[0, 2]]
-  def permissions = file_mode[-3, 3].chars.map { |n| PERMISSION_TABLE[n] }.join
+  def permissions = file_mode[-3, 3].gsub(/./, PERMISSION_TABLE)
   def link_count = @file_stat.nlink
   def user_name = Etc.getpwuid(@file_stat.uid).name
   def group_name = Etc.getgrgid(@file_stat.gid).name
