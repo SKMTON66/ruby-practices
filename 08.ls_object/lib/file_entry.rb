@@ -31,7 +31,6 @@ class FileEntry
     @file_stat = File.stat(name)
   end
 
-  def file_mode = @file_stat.mode.to_s(8).rjust(6, '0')
   def file_type = FILE_TYPE_TABLE[file_mode[0, 2]]
   def permissions = file_mode[-3, 3].gsub(/./, PERMISSION_TABLE)
   def link_count = @file_stat.nlink
@@ -40,4 +39,8 @@ class FileEntry
   def file_size = @file_stat.size
   def time_date = @file_stat.mtime
   def blocks = @file_stat.blocks
+
+  private
+
+  def file_mode = @file_stat.mode.to_s(8).rjust(6, '0')
 end
