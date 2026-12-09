@@ -39,9 +39,9 @@ class LsCommand
 
   def calc_max_width(method)
     @file_entries
-    .map { |entry| entry.public_send(method).to_s }
-    .max_by(&:length)
-    .length
+      .map { |entry| entry.public_send(method).to_s }
+      .max_by(&:length)
+      .length
   end
 
   def format_long
