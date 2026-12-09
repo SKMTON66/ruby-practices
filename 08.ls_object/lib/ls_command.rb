@@ -24,17 +24,16 @@ class LsCommand
   def format_normal
     rows = create_rows
     width = calc_max_width(:name) + 4
-    rows.transpose.map do |row_files|
-      row_files.compact.map { |file| file.ljust(width) }.join
+    rows.transpose.map do |row_entries|
+      row_entries.compact.map { |entry| entry.name.ljust(width) }.join
     end
   end
 
   def create_rows
-    file_names = @file_entries.map(&:name)
-    row_count = (file_names.length / COLUMN_COUNT) + (file_names.length % COLUMN_COUNT)
-    file_names.each_slice(row_count).map do |sliced_files|
-      sliced_files << nil while sliced_files.length < row_count
-      sliced_files
+    row_count = @file_entries.length.ceildiv(COLUMN_COUNT)
+    @file_entries.each_slice(row_count).map do |sliced_entries|
+      padding_count = row_count - sliced_entries.length
+      [*sliced_entries, *Array.new(padding_count)]
     end
   end
 
