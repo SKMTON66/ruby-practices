@@ -57,7 +57,7 @@ class LsCommand
         entry.user_name.rjust(user_name_width),
         entry.group_name.rjust(group_name_width),
         entry.file_size.to_s.rjust(file_size_width),
-        entry.time_date,
+        entry.time_date.strftime(' %_m %e %R '),
         entry.name
       ].join
     end

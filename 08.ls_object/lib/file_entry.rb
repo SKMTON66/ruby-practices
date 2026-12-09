@@ -38,6 +38,6 @@ class FileEntry
   def user_name = Etc.getpwuid(@file_stat.uid).name
   def group_name = Etc.getgrgid(@file_stat.gid).name
   def file_size = @file_stat.size
-  def time_date = @file_stat.mtime.strftime(' %_m %e %R ')
+  def time_date = @file_stat.mtime
   def blocks = @file_stat.blocks
 end
