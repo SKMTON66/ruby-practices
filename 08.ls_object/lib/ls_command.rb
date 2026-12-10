@@ -7,10 +7,10 @@ class LsCommand
 
   def initialize(options)
     @options = options
-    @file_entries = collect_files.map { |file| FileEntry.new(file) }
   end
 
   def run
+    @file_entries = collect_files.map { |file| FileEntry.new(file) }
     @options['l'] ? format_long : format_normal
   end
 
