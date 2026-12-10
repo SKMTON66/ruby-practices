@@ -6,4 +6,6 @@ require 'optparse'
 
 options = ARGV.getopts('a', 'r', 'l')
 
-puts LsCommand.new(options).run
+ls_command = LsCommand.new(options)
+
+puts ls_command.run
